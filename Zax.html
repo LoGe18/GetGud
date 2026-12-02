@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>زاكس</title>
+<title>⚡زاكس</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
   :root {
     --bg: #000;
@@ -15,6 +16,11 @@
     --hover: rgba(231,233,234,.06);
     --red: #f91880;
     --green: #00ba7c;
+    --bg2: #202327;
+    --card: #16181c;
+    --bubble: #2f3336;
+    --head-bg: rgba(0,0,0,.75);
+    --tweet-hover: rgba(255,255,255,.03);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -66,7 +72,7 @@
   .avatar {
     width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
     background: linear-gradient(135deg, #1d9bf0, #7856ff);
-    display: grid; place-items: center; font-weight: 700; color: #fff;
+    display: grid; place-items: center; font-weight: 700; color: #fff; overflow: hidden;
   }
 
   /* الخط الزمني */
@@ -76,7 +82,7 @@
   }
   .tl-header {
     position: sticky; top: 0; z-index: 5;
-    background: rgba(0,0,0,.75); backdrop-filter: blur(12px);
+    background: var(--head-bg); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
   .tl-header h1 { font-size: 20px; padding: 14px 16px; }
@@ -126,7 +132,7 @@
     border-bottom: 1px solid var(--border); cursor: pointer;
     animation: pop .25s ease;
   }
-  .tweet:hover { background: rgba(255,255,255,.03); }
+  .tweet:hover { background: var(--tweet-hover); }
   @keyframes pop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   .tweet-body { flex: 1; min-width: 0; }
   .tweet-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -154,12 +160,12 @@
   /* الشريط الأيمن */
   .right { padding: 12px 20px; position: sticky; top: 0; height: 100vh; overflow: auto; }
   .search {
-    background: #202327; border: 1px solid transparent; border-radius: 999px;
+    background: var(--bg2); border: 1px solid transparent; border-radius: 999px;
     padding: 12px 18px; width: 100%; color: var(--text); font-size: 15px;
     outline: 0; font-family: inherit;
   }
-  .search:focus { background: #000; border-color: var(--blue); }
-  .card { background: #16181c; border-radius: 16px; margin-top: 16px; overflow: hidden; }
+  .search:focus { background: var(--bg); border-color: var(--blue); }
+  .card { background: var(--card); border-radius: 16px; margin-top: 16px; overflow: hidden; }
   .card h2 { font-size: 20px; padding: 12px 16px; }
   .trend { padding: 10px 16px; cursor: pointer; }
   .trend:hover { background: var(--hover); }
@@ -173,7 +179,7 @@
   }
   .modal-bg.open { display: grid; }
   .modal {
-    background: #000; border-radius: 16px; padding: 24px; width: min(420px, 92vw);
+    background: var(--bg); border-radius: 16px; padding: 24px; width: min(420px, 92vw);
     border: 1px solid var(--border);
   }
   .modal h3 { margin-bottom: 14px; }
@@ -186,11 +192,51 @@
 
   [hidden] { display: none !important; }
 
+  /* روابط الحسابات */
+  [data-user] { cursor: pointer; }
+  .name[data-user]:hover, .tag[data-user]:hover { text-decoration: underline; }
+  .back-bar { padding: 8px 16px; border-bottom: 1px solid var(--border); }
+
+  /* المظاهر */
+  :root[data-theme="dim"] {
+    --bg: #15202b; --text: #f7f9f9; --muted: #8b98a5; --border: #38444d;
+    --hover: rgba(247,249,249,.06); --bg2: #273340; --card: #1e2732; --bubble: #38444d;
+    --head-bg: rgba(21,32,43,.75); --tweet-hover: rgba(255,255,255,.03);
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --text: #0f1419; --muted: #536471; --border: #eff3f4;
+    --hover: rgba(15,20,25,.06); --bg2: #eff3f4; --card: #f7f9f9; --bubble: #eff3f4;
+    --head-bg: rgba(255,255,255,.8); --tweet-hover: rgba(0,0,0,.03);
+  }
+
+  /* الصور داخل الأفاتار */
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* نافذة التعديل: الصورة والبانر */
+  .modal { max-height: 92vh; overflow-y: auto; }
+  .m-media { position: relative; margin-bottom: 52px; }
+  .m-banner, .m-avatar { cursor: pointer; position: relative; overflow: hidden; }
+  .m-banner {
+    height: 110px; border-radius: 12px; background-size: cover; background-position: center;
+    background-image: linear-gradient(135deg, #1d9bf0, #7856ff 60%, #f91880);
+  }
+  .m-avatar { position: absolute; bottom: -44px; inset-inline-start: 16px; }
+  .m-banner::after, .m-avatar::after {
+    content: "📷"; position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgba(0,0,0,.4); font-size: 22px;
+  }
+  .m-links { display: flex; gap: 16px; margin-bottom: 14px; }
+  .m-link { background: none; border: 0; color: var(--blue); cursor: pointer; font-family: inherit; font-size: 14px; }
+  .m-hint { display: block; color: var(--muted); margin: -4px 0 12px; font-size: 13px; }
+  .m-btns { display: flex; gap: 10px; }
+  .m-btns .tweet-btn { flex: 1; }
+  .modal input:disabled { opacity: .5; cursor: not-allowed; }
+
   /* الملف الشخصي */
-  .banner { height: 150px; background: linear-gradient(135deg, #1d9bf0, #7856ff 60%, #f91880); }
+  .banner { height: 150px; background: linear-gradient(135deg, #1d9bf0, #7856ff 60%, #f91880); background-size: cover; background-position: center; }
   .p-info { padding: 0 16px 16px; border-bottom: 1px solid var(--border); }
   .p-top { display: flex; justify-content: space-between; align-items: flex-end; margin-top: -44px; margin-bottom: 10px; }
-  .avatar.big { width: 88px; height: 88px; font-size: 38px; border: 4px solid #000; }
+  .avatar.big { width: 88px; height: 88px; font-size: 38px; border: 4px solid var(--bg); }
   .edit-btn {
     background: transparent; color: var(--text); border: 1px solid #536471;
     border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; font-family: inherit;
@@ -217,11 +263,11 @@
   .dm-msgs { display: flex; flex-direction: column; gap: 8px; padding: 16px; height: calc(100vh - 230px); overflow-y: auto; }
   .bubble { max-width: 75%; padding: 10px 14px; border-radius: 18px; word-wrap: break-word; }
   .bubble small { display: block; font-size: 11px; opacity: .7; margin-top: 2px; }
-  .bubble.me { align-self: flex-start; background: var(--blue); border-bottom-right-radius: 4px; }
-  .bubble.them { align-self: flex-end; background: #2f3336; border-bottom-left-radius: 4px; }
-  .dm-form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); position: sticky; bottom: 0; background: #000; }
+  .bubble.me { align-self: flex-start; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+  .bubble.them { align-self: flex-end; background: var(--bubble); border-bottom-left-radius: 4px; }
+  .dm-form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); position: sticky; bottom: 0; background: var(--bg); }
   .dm-form input {
-    flex: 1; background: #202327; border: 0; border-radius: 999px; padding: 12px 18px;
+    flex: 1; background: var(--bg2); border: 0; border-radius: 999px; padding: 12px 18px;
     color: var(--text); font-size: 15px; outline: 0; font-family: inherit;
   }
 
@@ -244,12 +290,13 @@
 
   <!-- الشريط الجانبي -->
   <aside class="sidebar">
-    <div class="logo">ZAX</div>
+    <div class="logo">ZAX⚡</div>
     <div class="nav-item active" data-view="home">🏠 <span>الرئيسية</span></div>
     <div class="nav-item" id="navExplore">🔍 <span>استكشاف</span></div>
     <div class="nav-item">🔔 <span>الإشعارات</span></div>
     <div class="nav-item" data-view="messages">✉️ <span>الرسائل</span></div>
     <div class="nav-item" data-view="profile">👤 <span>الملف الشخصي</span></div>
+    <div class="nav-item" id="navTheme">🎨 <span id="themeLabel">المظهر</span></div>
     <button class="post-btn" id="sidePost">نشر</button>
     <div class="me-box" id="meBox">
       <div class="avatar" id="meAvatar">؟</div>
@@ -290,11 +337,13 @@
 
     <!-- صفحة الملف الشخصي -->
     <div id="viewProfile" hidden>
-      <div class="banner"></div>
+      <div class="back-bar" id="backBar" hidden><button class="edit-btn" id="backBtn">→ رجوع</button></div>
+      <div class="banner" id="pBanner"></div>
       <div class="p-info">
         <div class="p-top">
           <div class="avatar big" id="pBigAvatar">؟</div>
           <button class="edit-btn" id="editProfile">تعديل الملف</button>
+          <button class="edit-btn" id="msgBtn" hidden>✉️ رسالة</button>
         </div>
         <div class="name" id="pName" style="font-size:20px"></div>
         <div class="handle" id="pHandle"></div>
@@ -305,7 +354,7 @@
           <span><b id="pLikes">0</b> إعجاب</span>
         </div>
       </div>
-      <div class="section-title">تغريداتي</div>
+      <div class="section-title" id="pSection">تغريداتي</div>
       <div id="profileFeed"></div>
     </div>
 
@@ -328,23 +377,43 @@
 <!-- نافذة تسجيل الاسم -->
 <div class="modal-bg" id="modal">
   <div class="modal">
-    <h3>أهلاً! عرّفنا بنفسك</h3>
+    <h3 id="modalTitle">أهلاً! عرّفنا بنفسك</h3>
+    <div class="m-media">
+      <div class="m-banner" id="mBanner" title="تغيير البانر"></div>
+      <div class="avatar big m-avatar" id="mAvatar" title="تغيير الصورة"></div>
+    </div>
+    <div class="m-links">
+      <button type="button" class="m-link" id="rmAvatar">إزالة الصورة</button>
+      <button type="button" class="m-link" id="rmBanner">إزالة البانر</button>
+    </div>
+    <input type="file" id="avatarFile" accept="image/*" hidden>
+    <input type="file" id="bannerFile" accept="image/*" hidden>
     <input id="nameInput" placeholder="الاسم" maxlength="25">
     <input id="handleInput" placeholder="المعرّف (بالإنجليزي) مثل: ahmed" maxlength="15" dir="ltr">
+    <small class="m-hint" id="handleHint"></small>
     <textarea id="bioInput" placeholder="نبذة عنك (اختياري)" maxlength="160"></textarea>
-    <button class="tweet-btn" id="saveProfile" style="width:100%">حفظ</button>
+    <div class="m-btns">
+      <button type="button" class="edit-btn" id="cancelProfile" hidden>إلغاء</button>
+      <button class="tweet-btn" id="saveProfile">حفظ</button>
+    </div>
   </div>
 </div>
 
 <script>
   // ===== التخزين المحلي =====
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const save = (k, v) => {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch { alert('مساحة التخزين ممتلئة، جرّب صورة أصغر.'); return false; }
+  };
+  document.documentElement.dataset.theme = load('x_theme', 'dark');
 
   let me = load('x_me', null);
   let tweets = load('x_tweets', null);
   let tab = 'all';
   let view = 'home';
+  let profHandle = null;            // null = حسابي أنا
+  let back = { v: 'home', h: null }; // وين يرجع زر "رجوع"
   let query = '';
   const MAX = 280;
 
@@ -360,7 +429,21 @@
   // ===== أدوات =====
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const linkify = s => esc(s).replace(/([#@][\p{L}\p{N}_]+)/gu, '<span class="tag">$1</span>');
+  const same = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
+  const curProf = () => profHandle || me?.handle;
+  const okImg = s => typeof s === 'string' && s.startsWith('data:image/');
+  // صورة حسابي لو موجودة، وإلا أول حرف من الاسم
+  const avatarInner = (handle, name) =>
+    (me && okImg(me.avatar) && same(handle, me.handle))
+      ? `<img src="${me.avatar}" alt="">`
+      : esc((name || '؟').trim().charAt(0) || '؟');
+  // الأجزاء الفردية هي الهاشتاقات والمنشنات، والمنشن يفتح حساب صاحبه
+  const linkify = s => s.split(/([#@][\p{L}\p{N}_]+)/u).map((part, i) => {
+    if (i % 2 === 0) return esc(part);
+    return part[0] === '@'
+      ? `<span class="tag" data-user="${esc(part.slice(1))}">${esc(part)}</span>`
+      : `<span class="tag">${esc(part)}</span>`;
+  }).join('');
 
   function ago(t) {
     const s = Math.floor((Date.now() - t) / 1000);
@@ -373,23 +456,96 @@
   // ===== الملف الشخصي =====
   function renderMe() {
     if (!me) return;
-    const ch = me.name.trim().charAt(0) || '؟';
-    ['meAvatar', 'composerAvatar'].forEach(i => $(i).textContent = ch);
+    ['meAvatar', 'composerAvatar'].forEach(i => $(i).innerHTML = avatarInner(me.handle, me.name));
     $('meName').textContent = me.name;
     $('meHandle').textContent = '@' + me.handle;
   }
-  function openModal() { $('modal').classList.add('open'); $('nameInput').value = me?.name || ''; $('handleInput').value = me?.handle || ''; $('bioInput').value = me?.bio || ''; }
+  // الصورة والبانر الجديدين قبل الحفظ: undefined = بدون تغيير، null = إزالة
+  let pend = { avatar: undefined, banner: undefined };
+
+  // يقص الصورة من النص ويصغّرها عشان تنحفظ بسهولة في المتصفح
+  function readImage(file, w, h) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onerror = reject;
+      fr.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const r = Math.max(w / img.width, h / img.height);
+          const sw = w / r, sh = h / r;
+          c.getContext('2d').drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.85));
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function modalMedia() {
+    const av = pend.avatar !== undefined ? pend.avatar : me?.avatar;
+    const bn = pend.banner !== undefined ? pend.banner : me?.banner;
+    const name = $('nameInput').value.trim() || me?.name || '؟';
+    $('mAvatar').innerHTML = okImg(av) ? `<img src="${av}" alt="">` : esc(name.charAt(0));
+    $('mBanner').style.backgroundImage = okImg(bn) ? `url("${bn}")` : '';
+  }
+
+  function openModal() {
+    pend = { avatar: undefined, banner: undefined };
+    $('modal').classList.add('open');
+    $('modalTitle').textContent = me ? 'تعديل الملف الشخصي' : 'أهلاً! عرّفنا بنفسك';
+    $('nameInput').value = me?.name || '';
+    $('handleInput').value = me?.handle || '';
+    $('handleInput').disabled = !!me;
+    $('handleHint').textContent = me
+      ? 'المعرّف (التاق) ثابت وما يتغير، بس الاسم تقدر تغيّره أي وقت.'
+      : 'اختر معرّفك بحذر، لأنه ما يتغير بعدين.';
+    $('bioInput').value = me?.bio || '';
+    $('cancelProfile').hidden = !me;
+    modalMedia();
+  }
+
+  $('mAvatar').onclick = () => $('avatarFile').click();
+  $('mBanner').onclick = () => $('bannerFile').click();
+  $('avatarFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try { pend.avatar = await readImage(f, 256, 256); modalMedia(); }
+    catch { alert('ما قدرت أقرأ الصورة، جرّب صورة ثانية.'); }
+  };
+  $('bannerFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try { pend.banner = await readImage(f, 900, 300); modalMedia(); }
+    catch { alert('ما قدرت أقرأ الصورة، جرّب صورة ثانية.'); }
+  };
+  $('rmAvatar').onclick = () => { pend.avatar = null; modalMedia(); };
+  $('rmBanner').onclick = () => { pend.banner = null; modalMedia(); };
+  $('nameInput').addEventListener('input', modalMedia);
+  $('cancelProfile').onclick = () => $('modal').classList.remove('open');
+  $('modal').addEventListener('click', e => { if (e.target === $('modal') && me) $('modal').classList.remove('open'); });
   $('saveProfile').onclick = () => {
     const name = $('nameInput').value.trim();
-    const handle = $('handleInput').value.trim().replace(/[^\w]/g, '') || 'user';
     if (!name) return $('nameInput').focus();
     const old = me;
-    me = { name, handle, bio: $('bioInput').value.trim(), joined: old?.joined || Date.now() };
-    if (old) tweets.forEach(t => { if (t.handle === old.handle) { t.name = name; t.handle = handle; } });
+    // المعرّف ثابت بعد أول تسجيل، الاسم بس اللي يتغير
+    const handle = old ? old.handle : ($('handleInput').value.trim().replace(/[^\w]/g, '') || 'user');
+    me = {
+      name, handle,
+      bio: $('bioInput').value.trim(),
+      joined: old?.joined || Date.now(),
+      avatar: pend.avatar !== undefined ? pend.avatar : old?.avatar,
+      banner: pend.banner !== undefined ? pend.banner : old?.banner,
+    };
+    if (old) tweets.forEach(t => { if (same(t.handle, old.handle)) t.name = name; });
     save('x_tweets', tweets);
     save('x_me', me);
     $('modal').classList.remove('open');
     renderMe(); render();
+    if (view === 'messages') renderDMs();
   };
   $('meBox').onclick = openModal;
   if (!me) openModal(); else renderMe();
@@ -422,18 +578,18 @@
   function render() {
     const target = view === 'profile' ? $('profileFeed') : $('feed');
     let list = tweets;
-    if (view === 'profile') list = list.filter(t => me && t.handle === me.handle);
+    if (view === 'profile') list = list.filter(t => same(t.handle, curProf()));
     if (view === 'home' && tab === 'mine') list = list.filter(t => me && t.handle === me.handle);
     if (view === 'home' && tab === 'liked') list = list.filter(t => t.liked);
     if (view === 'home' && query) list = list.filter(t => (t.text + t.name + t.handle).toLowerCase().includes(query));
 
     target.innerHTML = list.length ? list.map(t => `
       <article class="tweet" data-id="${t.id}">
-        <div class="avatar">${esc(t.name.charAt(0))}</div>
+        <div class="avatar" data-user="${esc(t.handle)}">${avatarInner(t.handle, t.name)}</div>
         <div class="tweet-body">
           <div class="tweet-head">
-            <span class="name">${esc(t.name)}</span>
-            <span class="handle">@${esc(t.handle)}</span>
+            <span class="name" data-user="${esc(t.handle)}">${esc(t.name)}</span>
+            <span class="handle" data-user="${esc(t.handle)}">@${esc(t.handle)}</span>
             <span class="time">· ${ago(t.time)}</span>
             ${me && t.handle === me.handle ? '<button class="delete" data-a="del" title="حذف">🗑</button>' : ''}
           </div>
@@ -462,6 +618,8 @@
 
   // ===== التفاعل =====
   document.querySelector('main').addEventListener('click', e => {
+    const u = e.target.closest('[data-user]');
+    if (u) { openUser(u.dataset.user); return; }
     const btn = e.target.closest('[data-a]');
     if (!btn) return;
     const id = +btn.closest('.tweet').dataset.id;
@@ -489,15 +647,16 @@
 
   // ===== التنقل بين الصفحات =====
   const titles = { home: 'الرئيسية', profile: 'الملف الشخصي', messages: 'الرسائل' };
-  function go(v) {
+  function go(v, h) {
     view = v;
+    profHandle = v === 'profile' ? (h || null) : null;
     query = ''; $('search').value = '';
     $('viewHome').hidden = v !== 'home';
     $('viewProfile').hidden = v !== 'profile';
     $('viewMessages').hidden = v !== 'messages';
     $('homeTabs').hidden = v !== 'home';
-    $('pageTitle').textContent = titles[v];
-    document.querySelectorAll('.nav-item[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === v));
+    $('pageTitle').textContent = (v === 'profile' && profHandle) ? '@' + profHandle : titles[v];
+    document.querySelectorAll('.nav-item[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === v && !(v === 'profile' && profHandle)));
     window.scrollTo(0, 0);
     if (v === 'messages') { dmCurrent = null; renderDMs(); }
     render();
@@ -506,18 +665,50 @@
   document.querySelector('.logo').onclick = () => go('home');
   $('navExplore').onclick = () => { go('home'); $('search').focus(); };
   $('editProfile').onclick = openModal;
+  $('backBtn').onclick = () => go(back.v, back.h);
+
+  // فتح حساب أي شخص (من اسمه أو صورته أو منشن)
+  function openUser(h) {
+    if (!h) return;
+    back = { v: view, h: profHandle };
+    if (me && same(h, me.handle)) go('profile'); else go('profile', h);
+  }
+
+  // زر "رسالة" في حساب شخص ثاني
+  $('msgBtn').onclick = () => {
+    const h = curProf();
+    if (!h) return;
+    if (!dms.find(c => same(c.handle, h))) { dms.push({ handle: h, name: userInfo(h).name, msgs: [] }); save('x_dms', dms); }
+    go('messages');
+    dmCurrent = dms.find(c => same(c.handle, h)).handle;
+    renderDMs();
+  };
 
   // ===== الملف الشخصي =====
+  const bios = { claude: 'مساعد ذكي من Anthropic 🤖', dev: 'أبني مواقع وأجرّب أشياء جديدة 💻' };
+  function userInfo(h) {
+    const t = tweets.find(x => same(x.handle, h));
+    const c = dms.find(x => same(x.handle, h));
+    return { name: t ? t.name : c ? c.name : h, handle: t ? t.handle : c ? c.handle : h, bio: bios[h.toLowerCase()] || '' };
+  }
   function renderProfileHead() {
-    if (!me) return;
-    const mine = tweets.filter(t => t.handle === me.handle);
-    $('pBigAvatar').textContent = me.name.charAt(0);
-    $('pName').textContent = me.name;
-    $('pHandle').textContent = '@' + me.handle;
-    $('pBio').textContent = me.bio || 'ما كتبت نبذة بعد. اضغط "تعديل الملف" وأضف وحدة.';
-    $('pJoined').textContent = '📅 انضممت في ' + new Date(me.joined || Date.now()).toLocaleDateString('ar-SA', { month: 'long', year: 'numeric' });
+    const h = curProf();
+    if (!h) return;
+    const isMe = !!me && same(h, me.handle);
+    const u = isMe ? me : userInfo(h);
+    const mine = tweets.filter(t => same(t.handle, u.handle));
+    $('pBigAvatar').innerHTML = avatarInner(u.handle, u.name);
+    $('pBanner').style.backgroundImage = (isMe && okImg(me.banner)) ? `url("${me.banner}")` : '';
+    $('pName').textContent = u.name;
+    $('pHandle').textContent = '@' + u.handle;
+    $('pBio').textContent = u.bio || (isMe ? 'ما كتبت نبذة بعد. اضغط "تعديل الملف" وأضف وحدة.' : '');
+    $('pJoined').textContent = isMe ? '📅 انضممت في ' + new Date(me.joined || Date.now()).toLocaleDateString('ar-SA', { month: 'long', year: 'numeric' }) : '';
     $('pTweets').textContent = mine.length;
     $('pLikes').textContent = mine.reduce((s, t) => s + t.likes, 0);
+    $('pSection').textContent = isMe ? 'تغريداتي' : 'تغريدات ' + u.name;
+    $('editProfile').hidden = !isMe;
+    $('msgBtn').hidden = isMe;
+    $('backBar').hidden = isMe;
   }
 
   // ===== الرسائل =====
@@ -541,7 +732,7 @@
         (sorted.map(c => {
           const m = c.msgs[c.msgs.length - 1];
           return `<div class="dm-row" data-h="${esc(c.handle)}">
-            <div class="avatar">${esc(c.name.charAt(0))}</div>
+            <div class="avatar">${avatarInner(c.handle, c.name)}</div>
             <div class="dm-meta">
               <div><span class="name">${esc(c.name)}</span> <span class="handle">@${esc(c.handle)}</span> <span class="time">${m ? '· ' + ago(m.time) : ''}</span></div>
               <div class="dm-last">${m ? esc(m.text) : 'ابدأ المحادثة'}</div>
@@ -552,8 +743,8 @@
       root.innerHTML = `
         <div class="dm-head">
           <button class="act" id="dmBack">→</button>
-          <div class="avatar">${esc(c.name.charAt(0))}</div>
-          <div><div class="name">${esc(c.name)}</div><div class="handle">@${esc(c.handle)}</div></div>
+          <div class="avatar" data-user="${esc(c.handle)}">${avatarInner(c.handle, c.name)}</div>
+          <div data-user="${esc(c.handle)}"><div class="name">${esc(c.name)}</div><div class="handle">@${esc(c.handle)}</div></div>
         </div>
         <div class="dm-msgs" id="dmMsgs">
           ${c.msgs.map(m => `<div class="bubble ${m.from}">${esc(m.text)}<small>${ago(m.time)}</small></div>`).join('') || '<div class="empty">اكتب أول رسالة 👇</div>'}
@@ -592,6 +783,22 @@
       if (view === 'messages' && dmCurrent === h) renderDMs();
     }, 1200);
   });
+
+  // ===== المظهر (داكن / خافت / فاتح) =====
+  const themes = [['dark', 'داكن'], ['dim', 'خافت'], ['light', 'فاتح']];
+  function applyTheme(t) {
+    const th = themes.find(x => x[0] === t) || themes[0];
+    document.documentElement.dataset.theme = th[0];
+    $('themeLabel').textContent = 'المظهر: ' + th[1];
+  }
+  applyTheme(load('x_theme', 'dark'));
+  $('navTheme').onclick = () => {
+    const cur = document.documentElement.dataset.theme;
+    const i = themes.findIndex(x => x[0] === cur);
+    const next = themes[(i + 1) % themes.length][0];
+    save('x_theme', next);
+    applyTheme(next);
+  };
 
   render();
   setInterval(render, 60000); // تحديث الأوقات
